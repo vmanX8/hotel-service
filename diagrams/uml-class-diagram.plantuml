@@ -1,0 +1,74 @@
+@startuml
+class Room {
+  - UUID id
+  - int roomNumber
+  - RoomType type
+  - double pricePerNight
+  - RoomStatus status
+}
+
+class Customer {
+  - UUID id
+  - String fullName
+  - String email
+  - String phone
+}
+
+interface Priceable {
+  + double getTotalPrice()
+}
+class Reservation {
+  - UUID id
+  - Customer customer
+  - Room room
+  - LocalDate checkIn
+  - LocalDate checkOut
+  - ReservationStatus status
+
+  + double getTotalPrice()
+}
+
+class ReservationService {
+  - List<Room> rooms
+  - List<Customer> customers
+  - List<Reservation> reservations
+
+  + addRoom(Room room): void
+  + addCustomer(Customer customer): void
+  + getAllRooms(): List<Room>
+  + getAllCustomers(): List<Customer>
+  + getAllReservations(): List<Reservation>
+  + getAvailableRooms(LocalDate checkIn, LocalDate checkOut): List<Room>
+  + isRoomAvailable(Room room, LocalDate checkIn, LocalDate checkOut): boolean
+  + createReservation(Customer customer, Room room, LocalDate checkIn, LocalDate checkOut): Reservation
+  + cancelReservation(UUID reservationId): void
+  + findReservationsByCustomer(Customer customer): List<Reservation>
+  + findReservationsByDateRange(LocalDate from, LocalDate to): List<Reservation>
+  + findReservationById(UUID reservationId): Optional<Reservation>
+}
+
+enum RoomType {
+  SINGLE
+  DOUBLE
+  SUITE
+}
+
+enum RoomStatus {
+  READY
+  OUT_OF_SERVICE
+}
+
+enum ReservationStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+Customer "1" -- "*" Reservation
+Room "1" -- "*" Reservation
+
+Reservation --|> Priceable
+
+HotelReservationService ..> Room
+HotelReservationService ..> Customer
+HotelReservationService ..> Reservation
+@enduml

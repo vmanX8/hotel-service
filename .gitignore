@@ -1,0 +1,15 @@
+target/
+bin/
+out/
+.m2/
+
+.classpath
+.project
+.settings/
+
+.idea/
+*.iml
+
+.DS_Store
+Thumbs.db
+sources.txt
