@@ -68,7 +68,7 @@ Room "1" -- "*" Reservation
 
 Reservation --|> Priceable
 
-HotelReservationService ..> Room
-HotelReservationService ..> Customer
-HotelReservationService ..> Reservation
+ReservationService ..> Room
+ReservationService ..> Customer
+ReservationService ..> Reservation
 @enduml

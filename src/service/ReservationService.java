@@ -51,7 +51,7 @@ public class ReservationService {
             return false;
         }
         // Only confirmed reservations block availability.
-        return reservations.stream()
+        return reservations.stream()      
                 .filter(reservation -> reservation.getRoom().equals(room))
                 .filter(reservation -> reservation.getStatus() == ReservationStatus.CONFIRMED)
                 .noneMatch(reservation -> datesOverlap(
