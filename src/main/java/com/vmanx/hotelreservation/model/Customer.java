@@ -1,4 +1,4 @@
-package model;
+package com.vmanx.hotelreservation.model;
 
 import java.util.Objects;
 import java.util.UUID;
@@ -34,8 +34,10 @@ public class Customer {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Customer)) return false;
+        if (this == o)
+            return true;
+        if (!(o instanceof Customer))
+            return false;
         Customer customer = (Customer) o;
         return id.equals(customer.id);
     }
