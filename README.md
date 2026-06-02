@@ -1,6 +1,6 @@
 # Hotel Reservation System
 
-A Java-based hotel reservation management demo application that showcases object-oriented design principles. It demonstrates how to manage rooms, customers, and reservations while preventing double bookings.
+A Java/Spring Boot hotel reservation application being migrated from a console-based OOP demo into a REST API server. It demonstrates how to manage rooms, customers, and reservations while preventing double bookings.
 
 ## Project Structure
 
@@ -58,23 +58,28 @@ When executed, the program prints each operation result, showing how the system 
 - **Java 17** (configured in `pom.xml`)
 - **Maven 3.8.1 or newer** (3.9.x recommended)
 
-### Build and run (recommended)
-Compile and package (skip tests if you want a quick run):
+### Build and run (Spring Boot Server)
+The Spring Boot server currently exposes a health endpoint. The reservation REST endpoints are being added incrementally. Until those endpoints are implemented, the original Main class can still be run as an optional console demo of the in-memory reservation logic.
 
 ```bash
-mvn -DskipTests package
+mvn spring-boot:run
 ```
 
-Run the example `Main` class from the compiled classes:
+or, using Maven Wrapper:
 
 ```bash
-java -cp target/classes com.vmanx.hotelreservation.Main
+./mvnw spring-boot:run
+```
+Windows:
+
+```bash
+mvnw.cmd spring-boot:run
 ```
 
-You can also run via the Maven Exec plugin (no extra packaging needed):
+Then verify:
 
 ```bash
-mvn -DskipTests exec:java -Dexec.mainClass="com.vmanx.hotelreservation.Main"
+curl http://localhost:8080/health
 ```
 
 ### Run tests
@@ -83,12 +88,14 @@ mvn -DskipTests exec:java -Dexec.mainClass="com.vmanx.hotelreservation.Main"
 mvn test
 ```
 
-### Alternative: manual compile and run
+### Optional demo mode: old Main class
+The REST API is being added incrementally. The original `Main` class can still be used as a console demo for the in-memory reservation logic. The current server only exposes `/health` route for now.
 
 ```bash
-javac -d out src/main/java/com/vmanx/hotelreservation/model/*.java src/main/java/com/vmanx/hotelreservation/service/*.java src/main/java/com/vmanx/hotelreservation/Main.java
-java -cp out com.vmanx.hotelreservation.Main
+mvn clean compile
+java -cp target/classes com.vmanx.hotelreservation.Main
 ```
+
 
 ## Testing
 
