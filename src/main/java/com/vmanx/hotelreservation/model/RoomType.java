@@ -1,4 +1,4 @@
-package model;
+package com.vmanx.hotelreservation.model;
 
 public enum RoomType {
     SINGLE,

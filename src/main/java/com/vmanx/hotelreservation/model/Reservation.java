@@ -1,4 +1,4 @@
-package model;
+package com.vmanx.hotelreservation.model;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -12,7 +12,8 @@ public class Reservation implements Priceable {
     private LocalDate checkOut;
     private ReservationStatus status;
 
-    public Reservation(UUID id, Customer customer, Room room, LocalDate checkIn, LocalDate checkOut, ReservationStatus status) {
+    public Reservation(UUID id, Customer customer, Room room, LocalDate checkIn, LocalDate checkOut,
+            ReservationStatus status) {
         this.id = id;
         this.customer = customer;
         this.room = room;

@@ -1,6 +1,6 @@
 # Hotel Reservation System
 
-A Java-based hotel reservation management demo application that showcases object-oriented design principles. It demonstrates how to manage rooms, customers, and reservations while preventing double bookings.
+A Java/Spring Boot hotel reservation application being migrated from a console-based OOP demo into a REST API server. It demonstrates how to manage rooms, customers, and reservations while preventing double bookings.
 
 ## Project Structure
 
@@ -55,29 +55,47 @@ When executed, the program prints each operation result, showing how the system 
 ## Running the Application
 
 ### Requirements
-- **Java 17** (configured in `pom.xml`; Java 16+ required for Stream `toList()` method)
-- **Maven 3.8.1 or newer** (3.9.x recommended for security)
-- **JUnit 5.12.2** (test framework, automatically installed by Maven)
+- **Java 17** (configured in `pom.xml`)
+- **Maven 3.8.1 or newer** (3.9.x recommended)
 
-### Compile and Execute with Maven
+### Build and run (Spring Boot Server)
+The Spring Boot server currently exposes a health endpoint. The reservation REST endpoints are being added incrementally. Until those endpoints are implemented, the original Main class can still be run as an optional console demo of the in-memory reservation logic.
 
 ```bash
-mvn clean compile
-java -cp target/classes Main
+mvn spring-boot:run
 ```
 
-### Run Tests with Maven
+or, using Maven Wrapper:
+
+```bash
+./mvnw spring-boot:run
+```
+Windows:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+Then verify:
+
+```bash
+curl http://localhost:8080/health
+```
+
+### Run tests
 
 ```bash
 mvn test
 ```
 
-### Alternative Manual Compile and Execute
+### Optional demo mode: old Main class
+The REST API is being added incrementally. The original `Main` class can still be used as a console demo for the in-memory reservation logic. The current server only exposes `/health` route for now.
 
 ```bash
-javac -d out src/model/*.java src/service/*.java src/Main.java
-java -cp out Main
+mvn clean compile
+java -cp target/classes com.vmanx.hotelreservation.Main
 ```
+
 
 ## Testing
 

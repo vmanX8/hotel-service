@@ -1,12 +1,12 @@
-package service;
-
-import model.*;
+package com.vmanx.hotelreservation.service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+
+import com.vmanx.hotelreservation.model.*;
 
 // IN MEMORY STORAGE FOR SIMPLICITY, CAN BE REPLACED WITH DATABASE IN THE FUTURE
 public class ReservationService {
@@ -27,7 +27,8 @@ public class ReservationService {
         return new ArrayList<>(rooms);
     }
 
-    // Return a copy of the list to protect internal service data from external changes.
+    // Return a copy of the list to protect internal service data from external
+    // changes.
     public List<Customer> getAllCustomers() {
         return new ArrayList<>(customers);
     }
@@ -51,15 +52,14 @@ public class ReservationService {
             return false;
         }
         // Only confirmed reservations block availability.
-        return reservations.stream()      
+        return reservations.stream()
                 .filter(reservation -> reservation.getRoom().equals(room))
                 .filter(reservation -> reservation.getStatus() == ReservationStatus.CONFIRMED)
                 .noneMatch(reservation -> datesOverlap(
                         checkIn,
                         checkOut,
                         reservation.getCheckIn(),
-                        reservation.getCheckOut()
-                ));
+                        reservation.getCheckOut()));
     }
 
     public Reservation createReservation(Customer customer, Room room, LocalDate checkIn, LocalDate checkOut) {
@@ -83,8 +83,7 @@ public class ReservationService {
                 room,
                 checkIn,
                 checkOut,
-                ReservationStatus.CONFIRMED
-        );
+                ReservationStatus.CONFIRMED);
 
         reservations.add(reservation);
         return reservation;
@@ -100,7 +99,8 @@ public class ReservationService {
         Optional<Reservation> reservation = findReservationById(reservationId);
 
         if (reservation.isPresent()) {
-            // Cancellation updates only the reservation status. Remains stored as historical business data.
+            // Cancellation updates only the reservation status. Remains stored as
+            // historical business data.
             reservation.get().setStatus(ReservationStatus.CANCELLED);
             return true;
         }
@@ -122,8 +122,7 @@ public class ReservationService {
                         from,
                         to,
                         reservation.getCheckIn(),
-                        reservation.getCheckOut()
-                ))
+                        reservation.getCheckOut()))
                 .toList();
     }
 
