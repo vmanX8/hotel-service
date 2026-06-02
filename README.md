@@ -5,25 +5,30 @@ A Java/Spring Boot hotel reservation application being migrated from a console-b
 ## Project Structure
 
 ```text
-src/
-|-- Main.java                  # Example usage and feature demonstrations
-|-- model/                     # Domain entities
-|   |-- Customer.java          # Customer information
-|   |-- Room.java              # Room details and status
-|   |-- Reservation.java       # Booking records
-|   |-- Priceable.java         # Price calculation interface
-|   |-- RoomType.java          # Room type enumeration
-|   |-- RoomStatus.java        # Room status enumeration
-|   `-- ReservationStatus.java # Reservation status enumeration
-|-- service/
-|   `-- ReservationService.java # Core business logic
-`-- test/
-    `-- service/
-        `-- ReservationServiceTest.java # Unit tests (JUnit 5)
 
-sql/schema.sql                 # Database schema (for future integration)
-diagrams/uml-class-diagram.plantuml # UML class diagram
-pom.xml                        # Maven build configuration
+src/
+|-- main/
+|   |-- java/
+|   |   `-- com/vmanx/hotelreservation/
+|   |       |-- HotelReservationApiApplication.java
+|   |       |-- Main.java
+|   |       |-- controller/
+|   |       |   `-- HealthController.java
+|   |       |-- model/
+|   |       `-- service/
+|   |-- resources/
+|       `-- application.properties
+`-- test/
+    `-- java/
+        `-- com/vmanx/hotelreservation/
+            |-- HotelReservationApiApplicationTests.java
+            `-- service/
+                `-- ReservationServiceTest.java
+
+sql/schema.sql
+diagrams/uml-class-diagram.plantuml
+pom.xml
+mvnw / mvnw.cmd                     # Maven build configuration
 ```
 
 ## What This Application Does
